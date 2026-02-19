@@ -28,33 +28,36 @@ const AdminLayout = () => {
   const activeTab = location.pathname.split('/')[1] || 'dashboard';
 
   return (
-    <div className="flex min-h-screen bg-slate-50">
+    <div className="flex min-h-screen bg-slate-50 font-sans antialiased text-slate-900">
       {/* Sidebar navigation for Admin [cite: 49, 135] */}
       <Sidebar activeTab={activeTab} />
-      
-      <main className="flex-1 ml-64 p-8">
-        <header className="flex justify-between items-center mb-8">
+
+      <main className="flex-1 ml-64 p-10">
+        <header className="flex justify-between items-center mb-10 pb-6 border-b border-slate-200">
           <div>
-            <h1 className="text-2xl font-bold text-slate-800 capitalize">
-              {activeTab.replace('-', ' ')} Control
+            <h1 className="text-3xl font-extrabold text-slate-800 tracking-tight capitalize">
+              {activeTab.replace('-', ' ')}
             </h1>
-            <p className="text-slate-500 text-sm">BloodLink Management System Panel [cite: 1, 80]</p>
+            <p className="text-slate-500 text-sm mt-1">Management Panel & System Controls</p>
           </div>
-          
-          <div className="flex items-center gap-4">
+
+          <div className="flex items-center gap-4 bg-white px-4 py-2 rounded-xl border border-slate-200 shadow-sm">
             <div className="text-right">
-              <p className="text-sm font-bold text-slate-700">System Admin [cite: 8]</p>
-              <p className="text-xs text-green-600 font-medium">Online</p>
+              <p className="text-sm font-bold text-slate-700 leading-tight">System Admin</p>
+              <div className="flex items-center justify-end gap-1.5 mt-0.5">
+                <div className="h-1.5 w-1.5 rounded-full bg-emerald-500"></div>
+                <p className="text-[10px] text-emerald-600 font-bold uppercase tracking-wider">Online</p>
+              </div>
             </div>
-            <div className="h-10 w-10 rounded-full bg-red-600 flex items-center justify-center text-white font-bold">
+            <div className="h-10 w-10 rounded-xl bg-slate-900 flex items-center justify-center text-white font-bold border border-slate-800">
               A
             </div>
           </div>
         </header>
 
         {/* This is where the Donor, Hospital, or Dashboard component renders */}
-        <div className="animate-in fade-in slide-in-from-bottom-2 duration-500">
-          <Outlet /> 
+        <div className="animate-in fade-in slide-in-from-bottom-2 duration-400">
+          <Outlet />
         </div>
       </main>
     </div>

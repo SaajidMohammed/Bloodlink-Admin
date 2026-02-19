@@ -15,7 +15,7 @@ const HospitalTable = ({ hospitals, onToggleVerify }) => {
         </thead>
         <tbody className="divide-y divide-slate-50">
           {hospitals.map((hospital) => (
-            <tr key={hospital.hospital_id} className="hover:bg-slate-50/50 transition-colors group">
+            <tr key={hospital.hospital_id} className="hover:bg-slate-50 transition-colors group">
               <td className="px-6 py-4">
                 <div className="flex flex-col">
                   <span className="font-bold text-slate-800 group-hover:text-red-600 transition-colors">
@@ -27,21 +27,20 @@ const HospitalTable = ({ hospitals, onToggleVerify }) => {
                   </div>
                 </div>
               </td>
-              
+
               <td className="px-6 py-4">
                 <div className="flex items-center gap-1.5 text-slate-600 text-sm font-medium">
                   <MapPin size={14} className="text-slate-300" />
                   {hospital.city}
                 </div>
               </td>
-              
+
               <td className="px-6 py-4">
                 <div className="flex items-center">
-                  <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-tight ${
-                    hospital.is_verified 
-                      ? 'bg-green-50 text-green-600' 
+                  <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-tight ${hospital.is_verified
+                      ? 'bg-green-50 text-green-600'
                       : 'bg-amber-50 text-amber-600'
-                  }`}>
+                    }`}>
                     {hospital.is_verified ? (
                       <><ShieldCheck size={12} /> Verified</>
                     ) : (
@@ -50,16 +49,15 @@ const HospitalTable = ({ hospitals, onToggleVerify }) => {
                   </span>
                 </div>
               </td>
-              
+
               <td className="px-6 py-4 text-right">
                 <div className="flex justify-end gap-2">
                   <button
                     onClick={() => onToggleVerify(hospital.hospital_id, hospital.is_verified)}
-                    className={`p-2 rounded-xl transition-all active:scale-95 ${
-                      hospital.is_verified 
-                        ? 'text-amber-500 bg-amber-50 hover:bg-amber-100' 
+                    className={`p-2 rounded-xl transition-all active:scale-95 ${hospital.is_verified
+                        ? 'text-amber-500 bg-amber-50 hover:bg-amber-100'
                         : 'text-emerald-600 bg-emerald-50 hover:bg-emerald-100'
-                    }`}
+                      }`}
                     title={hospital.is_verified ? "Unverify Facility" : "Approve Facility"}
                   >
                     {hospital.is_verified ? (

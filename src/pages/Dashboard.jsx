@@ -35,40 +35,40 @@ const Dashboard = () => {
 
   // Updated configuration to include hospital verification status
   const cardData = [
-    { 
-      title: 'Total Donors', 
-      value: stats.totalDonors, 
-      icon: Users, 
-      color: 'text-red-600', 
-      bg: 'bg-red-50' 
+    {
+      title: 'Total Donors',
+      value: stats.totalDonors,
+      icon: Users,
+      color: 'text-red-600',
+      bg: 'bg-red-50'
     },
-    { 
-      title: 'Total Hospitals', 
-      value: stats.totalHospitals, 
-      icon: Building2, 
-      color: 'text-blue-600', 
-      bg: 'bg-blue-50' 
+    {
+      title: 'Total Hospitals',
+      value: stats.totalHospitals,
+      icon: Building2,
+      color: 'text-blue-600',
+      bg: 'bg-blue-50'
     },
-    { 
-      title: 'Active Requests', 
-      value: stats.activeRequests, 
-      icon: Activity, 
-      color: 'text-amber-600', 
-      bg: 'bg-amber-50' 
+    {
+      title: 'Active Requests',
+      value: stats.activeRequests,
+      icon: Activity,
+      color: 'text-amber-600',
+      bg: 'bg-amber-50'
     },
-    { 
-      title: 'Completed Requests', 
-      value: stats.completedRequests, 
-      icon: CheckCircle, 
-      color: 'text-purple-600', 
-      bg: 'bg-purple-50' 
+    {
+      title: 'Completed Requests',
+      value: stats.completedRequests,
+      icon: CheckCircle,
+      color: 'text-purple-600',
+      bg: 'bg-purple-50'
     },
-    { 
-      title: 'Units Available', 
-      value: stats.totalUnits, 
-      icon: Droplet, 
-      color: 'text-emerald-600', 
-      bg: 'bg-emerald-50' 
+    {
+      title: 'Units Available',
+      value: stats.totalUnits,
+      icon: Droplet,
+      color: 'text-emerald-600',
+      bg: 'bg-emerald-50'
     }
   ];
 
@@ -89,11 +89,11 @@ const Dashboard = () => {
           <h1 className="text-2xl font-extrabold text-slate-800 tracking-tight">System Dashboard</h1>
           <p className="text-slate-500 text-sm">Real-time overview of BloodLink infrastructure</p>
         </div>
-        
+
         {/* Verification Notification Action */}
-        <button 
+        <button
           onClick={() => navigate('/hospitals')}
-          className="flex items-center gap-3 px-5 py-3 bg-white border border-slate-200 rounded-2xl shadow-sm hover:shadow-md hover:border-red-200 transition-all group"
+          className="flex items-center gap-3 px-5 py-3 bg-white border border-slate-200 rounded-xl shadow-sm hover:border-red-600 transition-all group"
         >
           <div className="bg-red-50 p-2 rounded-lg text-red-600">
             <ShieldAlert size={20} />
@@ -102,7 +102,7 @@ const Dashboard = () => {
             <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Pending Verification</p>
             <p className="text-sm font-bold text-slate-700">Review {stats.pendingVerifications || 0} Facilities</p>
           </div>
-          <ChevronRight size={18} className="text-slate-300 group-hover:text-red-400 group-hover:translate-x-1 transition-all" />
+          <ChevronRight size={18} className="text-slate-300 group-hover:text-red-600 group-hover:translate-x-1 transition-all" />
         </button>
       </div>
 
@@ -129,7 +129,7 @@ const Dashboard = () => {
               Live Monitoring
             </span>
           </div>
-          <div className="h-64 flex flex-col items-center justify-center border-2 border-dashed border-slate-100 rounded-2xl bg-slate-50/50">
+          <div className="h-64 flex flex-col items-center justify-center border-2 border-dashed border-slate-100 rounded-2xl bg-slate-50">
             <Activity className="text-slate-200 mb-4" size={48} />
             <p className="text-slate-400 font-semibold">Interaction Logs Processing</p>
             <p className="text-xs text-slate-300 mt-1">Monitoring donor-hospital requests</p>
@@ -137,7 +137,7 @@ const Dashboard = () => {
         </div>
 
         {/* Informational Card */}
-        <div className="bg-slate-900 text-white rounded-3xl p-8 flex flex-col justify-between relative overflow-hidden">
+        <div className="bg-slate-900 text-white rounded-3xl p-8 flex flex-col justify-between relative overflow-hidden ring-1 ring-slate-800">
           <div className="relative z-10">
             <ShieldAlert className="text-red-500 mb-6" size={32} />
             <h3 className="text-xl font-bold mb-3">Moderation Protocol</h3>
@@ -147,11 +147,10 @@ const Dashboard = () => {
           </div>
           <div className="mt-8 relative z-10 pt-6 border-t border-slate-800">
             <div className="flex items-center gap-2">
-              <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></div>
+              <div className="h-2 w-2 rounded-full bg-emerald-500"></div>
               <p className="text-xs font-bold text-slate-400 uppercase">Audit System Online</p>
             </div>
           </div>
-          <div className="absolute -bottom-10 -right-10 h-40 w-40 bg-red-600/10 rounded-full blur-3xl"></div>
         </div>
       </div>
     </div>
